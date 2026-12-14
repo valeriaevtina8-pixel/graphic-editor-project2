@@ -1,0 +1,28 @@
+name: Python Grayscale Editor CI
+
+on:
+  push:
+    branches: [ main, experiment ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow matplotlib numpy pandas
+
+      - name: Run basic grayscale smoke test
+        run: |
+          python -c "from PIL import Image; img = Image.new('L', (100, 100), 128); assert img.mode == 'L'; print('Grayscale test passed!')"
